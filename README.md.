@@ -1,0 +1,23 @@
+# SecureBrowser: Prompt Injection Scanner
+
+A web application that uses **Firebase AI Logic** for hybrid on-device and cloud inference to scan text for malicious prompt injections.
+
+## The Problem
+As AI agents become more integrated into our daily browsers, indirect prompt injection (where a webpage or email tricks the AI into executing malicious instructions) is the #1 threat on the OWASP Top 10 for LLMs.
+
+## The Solution
+SecureBrowser is a lightweight web interface that analyzes text before you send it to an AI. It uses Gemini 1.5 Flash via Firebase AI Logic to act as a deterministic firewall. 
+
+## How to Run
+1. Clone this repo.
+2. Open `index.html` and ensure you have added your own Firebase API Key in the `firebaseConfig` object.
+3. Serve the file using a local server (e.g., `python -m http.server 8000`).
+4. Paste a prompt into the text area and click "Scan".
+
+## Hybrid AI Architecture
+This project leverages Firebase AI Logic to process requests. It attempts to use on-device processing where available (like Gemini Nano on supported Chrome devices) and seamlessly falls back to the cloud (Gemini 1.5 Flash) for complex reasoning tasks.
+
+## Built With
+*   HTML / CSS / Vanilla JavaScript
+*   Firebase AI Logic (Gemini)
+*   Google Cloud Vertex AI Backend
